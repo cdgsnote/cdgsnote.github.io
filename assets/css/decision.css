@@ -1,0 +1,40 @@
+/* 의사결정 글의 조작 그림. 색과 간격은 기존 .fig를 따른다 */
+.d-stage svg { display: block; width: 100%; max-width: 34rem; margin: 0 auto; font-variant-numeric: tabular-nums; }
+.d-controls { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.d-controls:empty { display: none; }
+.d-choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+.d-choice legend { float: none; width: auto; margin: 0 auto 0.35rem; font-size: 0.85rem; line-height: 1.4; color: var(--text-muted-color); }
+.d-choice > div, .d-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.d-choice label { position: relative; margin: 0; cursor: pointer; }
+.d-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.d-choice span, .d-jumps button { display: block; min-height: 2.5rem; padding: 0.45rem 0.9rem; border: 1px solid #b9c6d8; border-radius: 6px; background: #fff; color: #1f3a5f; font-size: 0.9rem; line-height: 1.5; }
+.d-choice label:hover span, .d-jumps button:hover { background: #f6f8fb; }
+.d-choice input:checked + span, .d-jumps button[aria-pressed='true'] { background: #1f3a5f; border-color: #1f3a5f; color: #fff; }
+.d-choice input:focus-visible + span, .d-jumps button:focus-visible, .d-range input:focus-visible { outline: 3px solid #7fb2e0; outline-offset: 2px; }
+.d-range { width: 100%; max-width: 30rem; }
+.d-range label { display: grid; grid-template-columns: auto minmax(6rem, 1fr) 5rem; align-items: center; gap: 0.75rem; margin: 0 0 0.5rem; font-size: 0.9rem; }
+.d-range input { width: 100%; height: 2.5rem; accent-color: #1f3a5f; }
+.d-range output { text-align: left; font-variant-numeric: tabular-nums; }
+.d-say { max-width: 32rem; margin: 0.75rem auto 0 !important; font-size: 0.98rem; line-height: 1.65; color: var(--heading-color); }
+.d-say:empty { display: none; }
+.d-data { margin: -1.25rem 0 2.25rem; font-size: 0.9rem; }
+.d-data summary { width: fit-content; margin: 0 auto; padding: 0.4rem 0.6rem; color: #1f3a5f; cursor: pointer; }
+/* 본문 낱말과 그림의 색을 잇는다 */
+.k { font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.2em; text-underline-offset: 0.22em; text-decoration-skip-ink: none; }
+.k.yellow { text-decoration-color: #d9a021; }
+.k.blue { text-decoration-color: #3f86c9; }
+.k.green { text-decoration-color: #3f9a5b; }
+.k.red { text-decoration-color: #d9483b; }
+.k.gray { text-decoration-color: #8fa3bd; }
+.k.purple { text-decoration-color: #8b62b5; }
+/* 좁은 화면에서 긴 식은 식 안에서만 옆으로 넘긴다 */
+.content mjx-container[display='true'] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* 본문은 직관 설명만 두고 상세 계산은 펼쳐서 본다 */
+.d-calc { margin: 1.5rem 0 2rem; padding: 0.75rem 1.1rem; border: 1px solid #b9c6d8; border-radius: 8px; font-size: 0.98rem; }
+.d-calc summary { color: #1f3a5f; font-weight: 600; cursor: pointer; }
+.d-calc[open] summary { margin-bottom: 0.75rem; }
+@media (max-width: 576px) { .d-calc { padding: 0.75rem 0.6rem; font-size: 0.9rem; } }
+/* 테마는 칸을 한 줄로 고정한다. 설명이 긴 표는 줄을 바꿔야 좁은 화면에서 끝까지 읽힌다 */
+.content .table-wrapper > table th, .content .table-wrapper > table td { white-space: normal; word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
+.content .table-wrapper > table td[style*='right'] { white-space: nowrap; }
+@media (max-width: 576px) { .content .table-wrapper > table { font-size: 0.82rem; } .content .table-wrapper > table th, .content .table-wrapper > table td { padding: 0.4rem 0.45rem; } }
